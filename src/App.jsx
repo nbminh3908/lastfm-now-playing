@@ -121,7 +121,7 @@ function App() {
   }, [status, error, pushToast])
 
   return (
-    <div className="relative min-h-screen w-full flex items-center justify-center p-4 sm:p-8 bg-noise">
+    <div className="app-shell relative min-h-screen w-full flex items-center justify-center bg-noise">
       <Background imageUrl={track?.image} accentA={accent.hexA} accentB={accent.hexB} />
       <ParticleField accentColor={accent.hex} />
 
@@ -129,7 +129,7 @@ function App() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
-        className="relative z-10 w-full max-w-[900px]"
+        className="ui-main-content relative z-10 w-full max-w-[900px]"
       >
         <Header
           username={username}
@@ -168,7 +168,7 @@ function App() {
         rel="noopener noreferrer"
         aria-label="View source code on GitHub"
         title="View source code on GitHub"
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-20 grid h-11 w-11 place-items-center rounded-full glass-panel text-white/60 transition-colors duration-200 hover:text-white hover:bg-white/10 focus-visible:text-white"
+        className="ui-icon-frame ui-floating-action fixed z-20 rounded-full glass-panel text-white/60 transition-colors duration-200 hover:text-white hover:bg-white/10 focus-visible:text-white"
       >
         <Github size={21} strokeWidth={1.8} aria-hidden="true" />
       </a>

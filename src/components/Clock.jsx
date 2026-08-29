@@ -10,14 +10,14 @@ function Clock({ timeFormat = '24h', dateFormat = 'long' }) {
   const now = useClock()
 
   return (
-    <div className="text-right leading-tight select-none">
+    <div className="ui-header-text-stack shrink-0 text-right select-none">
       <div
-        className="font-mono text-xl sm:text-2xl tracking-tight tabular-nums text-white"
+        className="justify-end font-mono text-xl sm:text-2xl tracking-tight tabular-nums text-white"
         aria-live="off"
       >
         {formatClockTime(now, timeFormat)}
       </div>
-      <div className="text-xs text-white/50 font-body">
+      <div className="justify-end text-xs text-white/50 font-body">
         {formatClockDate(now, dateFormat)}
       </div>
     </div>

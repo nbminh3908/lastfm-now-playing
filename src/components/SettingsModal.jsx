@@ -75,14 +75,14 @@ function SettingsModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 8 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="relative w-full max-w-sm glass-panel gradient-border rounded-3xl p-6 sm:p-8 shadow-glass"
+            className="ui-panel-radius relative w-full max-w-sm glass-panel gradient-border p-6 sm:p-8 shadow-glass"
           >
             {!isForced && (
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close settings"
-                className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors rounded-full p-1"
+                className="ui-icon-frame absolute top-2 right-2 text-white/50 hover:text-white hover:bg-white/5 transition-colors rounded-full"
               >
                 <X size={18} />
               </button>
@@ -115,7 +115,7 @@ function SettingsModal({
               placeholder="e.g. Baooo_"
               autoComplete="off"
               spellCheck="false"
-              className="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-accent-soft focus:ring-2 focus:ring-accent/40 transition-all font-body"
+              className="ui-control-radius w-full bg-white/5 border border-white/15 px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-accent-soft focus:ring-2 focus:ring-accent/40 transition-all font-body"
             />
             {touched && !isValid && (
               <p className="text-xs text-loved mt-2" role="alert">
@@ -125,7 +125,7 @@ function SettingsModal({
 
             <button
               type="submit"
-              className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-accent hover:bg-accent-soft text-white font-medium py-3 transition-colors shadow-glow"
+              className="ui-control-radius mt-5 w-full inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-soft text-white font-medium py-3 transition-colors shadow-glow"
             >
               Save &amp; continue
               <ArrowRight size={16} aria-hidden="true" />
@@ -135,7 +135,7 @@ function SettingsModal({
               <p className="text-xs font-medium text-white/50 uppercase tracking-wide mb-3">
                 Clock display
               </p>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3">
                 <div>
                   <label htmlFor="time-format" className="sr-only">
                     Time format
@@ -144,7 +144,7 @@ function SettingsModal({
                     id="time-format"
                     value={timeFormat}
                     onChange={(e) => onTimeFormatChange?.(e.target.value)}
-                    className="w-full rounded-xl bg-white/5 border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-accent-soft focus:ring-2 focus:ring-accent/40 transition-all font-body"
+                    className="ui-control-radius w-full bg-white/5 border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-accent-soft focus:ring-2 focus:ring-accent/40 transition-all font-body"
                   >
                     <option className="bg-[#1a1a22]" value="24h">
                       24-hour
@@ -162,7 +162,7 @@ function SettingsModal({
                     id="date-format"
                     value={dateFormat}
                     onChange={(e) => onDateFormatChange?.(e.target.value)}
-                    className="w-full rounded-xl bg-white/5 border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-accent-soft focus:ring-2 focus:ring-accent/40 transition-all font-body"
+                    className="ui-control-radius w-full bg-white/5 border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-accent-soft focus:ring-2 focus:ring-accent/40 transition-all font-body"
                   >
                     <option className="bg-[#1a1a22]" value="long">
                       Thursday, July 9

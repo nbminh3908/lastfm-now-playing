@@ -14,7 +14,7 @@ const ICONS = {
 function ToastStack({ toasts, onDismiss }) {
   return (
     <div
-      className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 w-[min(90vw,320px)]"
+      className="ui-toast-stack fixed z-50 flex flex-col gap-2 w-[min(90vw,320px)]"
       aria-live="polite"
       aria-atomic="true"
     >
@@ -29,7 +29,7 @@ function ToastStack({ toasts, onDismiss }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, x: 40, transition: { duration: 0.2 } }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="glass-panel rounded-xl px-4 py-3 flex items-start gap-2.5 text-sm shadow-glass cursor-pointer"
+              className="ui-control-radius glass-panel px-4 py-3 flex items-start gap-2.5 text-sm shadow-glass cursor-pointer"
               onClick={() => onDismiss(toast.id)}
               role="status"
             >

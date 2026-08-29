@@ -138,7 +138,7 @@ function MusicCard({
   return (
     <motion.section
       layout
-      className="relative glass-panel gradient-border rounded-3xl shadow-glass overflow-hidden"
+      className="ui-panel-radius relative glass-panel gradient-border shadow-glass overflow-hidden"
       style={{
         '--accent-a': accent.hexA,
         '--accent-b': accent.hexB,
@@ -237,7 +237,7 @@ function MusicCard({
                   onClick={handleRefresh}
                   aria-label="Refresh now"
                   title="Refresh"
-                  className="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 text-white transition-colors"
+                  className="ui-icon-frame rounded-full bg-white/10 hover:bg-white/15 text-white transition-colors"
                 >
                   <RefreshCw
                     key={refreshAnimationKey}

@@ -14,8 +14,8 @@ function Header({ username, onOpenSettings, onCopyLink, timeFormat, dateFormat, 
       transition={{ duration: 0.5, ease: 'easeOut' }}
       className="flex items-center justify-between gap-2 mb-5 sm:gap-3"
     >
-      <div className="flex items-center gap-3 min-w-0">
-        <div className="flex items-center justify-center w-10 h-10 rounded-2xl glass-panel shrink-0">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div className="ui-icon-frame rounded-2xl glass-panel">
           <Disc3
             size={20}
             className="animate-spin-slow transition-colors duration-500"
@@ -23,15 +23,15 @@ function Header({ username, onOpenSettings, onCopyLink, timeFormat, dateFormat, 
             aria-hidden="true"
           />
         </div>
-        <div className="min-w-0">
-          <h1 className="font-display text-lg sm:text-xl font-semibold text-white tracking-tight">
+        <div className="ui-header-text-stack min-w-0">
+          <h1 className="font-display text-lg sm:text-xl font-semibold text-white tracking-tight whitespace-nowrap">
             Now Playing
           </h1>
           {username && (
             <button
               type="button"
               onClick={onCopyLink}
-              className="group flex items-center gap-1 text-xs text-white/50 hover:text-white/80 transition-colors truncate"
+              className="group flex min-h-6 items-center gap-1 text-xs text-white/50 hover:text-white/80 transition-colors truncate"
               aria-label="Copy Last.fm profile link"
               title="Copy profile link"
             >
@@ -53,7 +53,7 @@ function Header({ username, onOpenSettings, onCopyLink, timeFormat, dateFormat, 
           onClick={onOpenSettings}
           aria-label="Open settings"
           title="Settings"
-          className="flex items-center justify-center w-10 h-10 rounded-2xl glass-panel text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+          className="ui-icon-frame rounded-2xl glass-panel text-white/70 hover:text-white hover:bg-white/10 transition-colors"
         >
           <Settings size={18} aria-hidden="true" />
         </button>

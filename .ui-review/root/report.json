@@ -1,0 +1,80 @@
+{
+  "url": "http://127.0.0.1:5173/",
+  "date": "2026-08-29",
+  "mode": "thorough",
+  "counts": {
+    "broken": 0,
+    "degraded": 0,
+    "polish": 0
+  },
+  "fixedCounts": {
+    "broken": 0,
+    "degraded": 2,
+    "polish": 5
+  },
+  "findings": [
+    {
+      "severity": "degraded",
+      "status": "fixed",
+      "breakpoint": "mobile",
+      "category": "overlap",
+      "selector": ".ui-toast-stack + a[aria-label*=GitHub]",
+      "source": "src/components/Toast.jsx:17",
+      "fix": "Token-derived vertical separation between toast and GitHub action."
+    },
+    {
+      "severity": "degraded",
+      "status": "fixed",
+      "breakpoint": "mobile",
+      "category": "longContentOverlap",
+      "selector": "main section + a[aria-label*=GitHub]",
+      "source": "src/App.jsx:132",
+      "fix": "Reserved mobile space for the floating action."
+    },
+    {
+      "severity": "polish",
+      "status": "fixed",
+      "breakpoint": "mobile",
+      "category": "clippedControlText",
+      "selector": "#date-format",
+      "source": "src/components/SettingsModal.jsx:138",
+      "fix": "Changed format grid columns from equal widths to a 2:3 ratio."
+    },
+    {
+      "severity": "polish",
+      "status": "fixed",
+      "breakpoint": "all",
+      "category": "targetSize",
+      "selector": "button[aria-label], a[aria-label]",
+      "source": "src/index.css:49",
+      "fix": "Unified icon-only controls at 44px and raised username target to 24px."
+    },
+    {
+      "severity": "polish",
+      "status": "fixed",
+      "breakpoint": "all",
+      "category": "skeletonMismatch",
+      "selector": "[aria-busy=true]",
+      "source": "src/components/LoadingSkeleton.jsx:13",
+      "fix": "Matched card gap, text rows, action count, and action size."
+    },
+    {
+      "severity": "polish",
+      "status": "fixed",
+      "breakpoint": "all",
+      "category": "magicNumbers",
+      "selector": ":root",
+      "source": "src/index.css:8",
+      "fix": "Centralized recurring layout, radius, and floating-action metrics."
+    },
+    {
+      "severity": "polish",
+      "status": "fixed",
+      "breakpoint": "mobile",
+      "category": "baselineAlignment",
+      "selector": ".ui-header-text-stack",
+      "source": "src/index.css:86",
+      "fix": "Shared two-row 24px header metric aligns identity and clock baselines."
+    }
+  ]
+}

@@ -5,6 +5,13 @@
 :root {
   color-scheme: dark;
   --accent-glow: rgba(124, 92, 252, 0.55);
+  --ui-page-inset: 1rem;
+  --ui-floating-inset: 1rem;
+  --ui-floating-gap: 0.75rem;
+  --ui-icon-button-size: 2.75rem;
+  --ui-panel-radius: 1.5rem;
+  --ui-control-radius: 0.75rem;
+  --ui-header-row-size: 1.5rem;
 }
 
 * {
@@ -29,6 +36,64 @@ body {
   min-height: 100vh;
 }
 
+.app-shell {
+  padding: var(--ui-page-inset);
+}
+
+.ui-icon-frame {
+  display: grid;
+  width: var(--ui-icon-button-size);
+  height: var(--ui-icon-button-size);
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ui-floating-action {
+  right: var(--ui-floating-inset);
+  bottom: var(--ui-floating-inset);
+}
+
+.ui-main-content {
+  margin-bottom: calc(var(--ui-icon-button-size) + var(--ui-floating-gap));
+}
+
+.ui-toast-stack {
+  right: var(--ui-floating-inset);
+  bottom: calc(
+    var(--ui-floating-inset) + var(--ui-icon-button-size) + var(--ui-floating-gap)
+  );
+}
+
+.ui-panel-radius {
+  border-radius: var(--ui-panel-radius);
+}
+
+.ui-control-radius {
+  border-radius: var(--ui-control-radius);
+}
+
+.ui-header-text-stack {
+  display: grid;
+  grid-template-rows: repeat(2, var(--ui-header-row-size));
+}
+
+.ui-header-text-stack > * {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  line-height: var(--ui-header-row-size);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --ui-page-inset: 2rem;
+    --ui-floating-inset: 1.5rem;
+  }
+
+  .ui-main-content {
+    margin-bottom: 0;
+  }
+}
 /* Custom scrollbar, kept subtle so it never competes with the artwork */
 ::-webkit-scrollbar {
   width: 8px;
