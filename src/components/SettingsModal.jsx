@@ -150,7 +150,7 @@ function SettingsModal({
                       24-hour
                     </option>
                     <option className="bg-[#1a1a22]" value="12h">
-                      12-hour (AM/PM)
+                      12-hour
                     </option>
                   </select>
                 </div>
