@@ -23,6 +23,28 @@
   a dynamically brightened artist-name color derived from the cover art,
   visible focus rings, and full `prefers-reduced-motion` support.
 
+## Last.fm API access
+
+Since December 1, 2026, Last.fm requires the account that owns an API key to
+have an active Pro subscription to call API methods that read listening data.
+This app uses `user.getrecenttracks` to show the current or most recently
+played track, so a key owned by a free account will receive a `Pro Required`
+error. Creating another free API key does not avoid this restriction.
+
+To use the app with the official API, use a key owned by an account with an
+active Pro subscription. For a deployed copy, update
+`VITE_LASTFM_API_KEY` in the hosting provider's environment variables and
+redeploy the site. For local development, update the same variable in `.env`
+and restart the dev server. The subscription requirement applies to the key's
+owner, not to the Last.fm user whose tracks the app displays.
+
+There is no supported free API workaround for reading recent tracks. Reading
+the public profile page from a custom proxy may work temporarily, but it is
+unofficial and can break if Last.fm changes its site. Alternatively, a
+compatible scrobbler can send listening data to a service such as ListenBrainz,
+but that requires configuring the player/scrobbler and changing this app to
+read from that service.
+
 ## Getting started
 
 ### 1. Install dependencies
@@ -31,12 +53,14 @@
 npm install
 ```
 
-### 2. Get a free Last.fm API key
+### 2. Get a Last.fm API key
 
 1. Go to <https://www.last.fm/api/account/create>.
 2. Fill in the form (an app name like "Now Playing Dashboard" is enough -
-   you don't need a callback URL for this app).
-3. Copy the **API key** it gives you.
+   you don't need a callback URL for this app). Last.fm may require the
+   account to have an active Pro subscription to create or use an API key.
+3. Copy the **API key** it gives you. Its owner needs active Pro to use this
+   app's recent-track lookup.
 
 ### 3. Configure your environment
 
